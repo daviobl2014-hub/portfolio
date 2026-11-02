@@ -1,0 +1,29 @@
+@use 'variaveis' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+
+  // @include respond(big) {
+  //   font-size: 56.75%;
+  // }
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: $cor-branco;
+  background-color: $cor-preto-bg;
+}
+
+img {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
