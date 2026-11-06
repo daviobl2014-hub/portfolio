@@ -6,7 +6,11 @@
 // 2. Base stuff
 @use 'base';
 
+// 3. Components
+@use 'botao';
+
 // 4. Layout-related sections
+@use 'container';
 @use 'header';
 
 // 5. Page-specific styles

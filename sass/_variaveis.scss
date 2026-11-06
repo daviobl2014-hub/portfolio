@@ -4,8 +4,14 @@
 $cor-preto-bg: #000;
 $cor-preto: #1a1b1f;
 $cor-branco: #fff;
+$cor-cinza: #a9afba;
 $cor-azul: #2bdfff;
 $cor-rosa: #f97998;
+$cor-rosa-escuro: #ff2b75;
+
+$altura-cabecalho: 13.5rem;
+$container-espaco: 10rem;
+$container-largura: 144rem;
 
 // Mixins
 
@@ -21,4 +27,26 @@ $cor-rosa: #f97998;
   align-items: $align;
   justify-content: $justify;
   gap: $gap;
+}
+
+%botao {
+  display: inline-block;
+  background-color: $cor-cinza;
+  border-radius: 1rem;
+  color: $cor-preto;
+  font-size: inherit;
+  font-weight: 600;
+  font-family: inherit;
+  border: solid 3px transparent;
+  padding: 1.6rem 0;
+  cursor: pointer;
+  transition-property: border-color, color, background-color, transform;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-out;
+  text-decoration: none;
+  text-align: center;
+
+  &:hover {
+    transform: scale(0.95) translateY(0.2rem);
+  }
 }

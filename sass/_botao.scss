@@ -1,0 +1,25 @@
+@use 'variaveis' as *;
+@use 'sass:color';
+
+.botao {
+  @extend %botao;
+  width: 20rem;
+
+  &--primario {
+    background-color: $cor-azul;
+
+    &:hover {
+      background-color: color.adjust($cor-azul, $lightness: 20%);
+    }
+  }
+  &--secundario {
+    background-color: transparent;
+    color: $cor-azul;
+    border-color: $cor-azul;
+
+    &:hover {
+      border-color: color.adjust($cor-azul, $lightness: 20%);
+      color: color.adjust($cor-azul, $lightness: 20%);
+    }
+  }
+}

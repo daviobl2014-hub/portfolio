@@ -1,12 +1,12 @@
 @use 'variaveis' as *;
 .cabecalho {
-  padding: 5rem 10rem;
-  @include flex($gap: 2rem, $justify: space-between, $align: center);
+  padding: 5rem 0;
 
+  &__container {
+    @include flex($gap: 2rem, $justify: space-between, $align: center);
+  }
   &__logo {
-    text-transform: uppercase;
     color: $cor-azul;
-    font-size: 1.8rem;
     font-weight: 600;
     letter-spacing: 0.25em;
   }
@@ -14,7 +14,6 @@
 
 .nav {
   color: $cor-branco;
-  font-size: 1.8rem;
   font-weight: 600;
   text-transform: uppercase;
 
@@ -58,8 +57,8 @@
   @include flex($gap: 2.5rem, $align: center);
 
   &__icone {
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 3rem;
+    height: auto;
     object-fit: contain;
   }
 

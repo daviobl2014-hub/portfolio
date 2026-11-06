@@ -1,0 +1,8 @@
+@use 'variaveis' as *;
+
+.container {
+  width: 100%;
+  max-width: $container-largura;
+  margin-inline: auto;
+  padding-inline: $container-espaco;
+}
