@@ -11,8 +11,9 @@ $cor-rosa-escuro: #ff2b75;
 
 $altura-cabecalho: 13.5rem;
 $container-espaco: 10rem;
-$container-largura: 144rem;
-
+$container-largura: 160rem;
+$fonte-cabecalho: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
+$bp-tablet: 56.25em; // 900px
 // Mixins
 
 @mixin flex(
@@ -27,6 +28,26 @@ $container-largura: 144rem;
   align-items: $align;
   justify-content: $justify;
   gap: $gap;
+}
+
+@mixin respond($tamanho) {
+  @if $tamanho == notebook {
+    @media (max-width: 60.625em) {
+      @content;
+    }
+  } @else if $tamanho == tablet {
+    @media (max-width: $bp-tablet) {
+      @content;
+    }
+  } @else if $tamanho == small {
+    @media (max-width: 48.125em) {
+      @content;
+    }
+  } @else if $tamanho == tiny {
+    @media (max-width: 30em) {
+      @content;
+    }
+  }
 }
 
 %botao {

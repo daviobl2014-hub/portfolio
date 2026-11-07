@@ -6,19 +6,22 @@
     @include flex($gap: 2rem, $justify: space-between, $align: center);
   }
   &__logo {
+    flex: 1;
     color: $cor-azul;
     font-weight: 600;
     letter-spacing: 0.25em;
+    font-size: $fonte-cabecalho;
   }
 }
 
 .nav {
+  font-size: $fonte-cabecalho;
   color: $cor-branco;
   font-weight: 600;
   text-transform: uppercase;
 
   &__lista {
-    @include flex($gap: 6rem);
+    @include flex($gap: 2rem);
     list-style: none;
   }
 
@@ -54,10 +57,12 @@
 }
 
 .social {
-  @include flex($gap: 2.5rem, $align: center);
+  @include flex($gap: 2.5rem, $align: center, $justify: end);
+  flex: 1;
 
   &__icone {
-    width: 3rem;
+    min-width: 2rem;
+    width: 1.6em;
     height: auto;
     object-fit: contain;
   }
