@@ -6,7 +6,6 @@
     @include flex($gap: 2rem, $justify: space-between, $align: center);
   }
   &__logo {
-    flex: 1;
     color: $cor-azul;
     font-weight: 600;
     letter-spacing: 0.25em;
@@ -58,7 +57,6 @@
 
 .social {
   @include flex($gap: 2.5rem, $align: center, $justify: end);
-  flex: 1;
 
   &__icone {
     min-width: 2rem;

@@ -1,17 +1,14 @@
 @use 'variaveis' as *;
 
 .hero {
+  padding-bottom: $secao-espaco;
   &__container {
     @include flex($gap: 3.12rem, $align: center, $justify: center);
     min-height: calc(100vh - $altura-cabecalho);
 
     @include respond(tablet) {
-      @include flex(
-        $direction: column,
-        $gap: 2.5rem,
-        $align: center,
-        $justify: center
-      );
+      flex-direction: column;
+      gap: 2.5rem;
     }
   }
 
@@ -63,6 +60,13 @@
         $justify: center
       );
       text-align: center;
+    }
+  }
+
+  &__principal {
+    @include flex($direction: column, $gap: 1rem);
+    @include respond(tablet) {
+      gap: 0.66rem;
     }
   }
 

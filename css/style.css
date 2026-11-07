@@ -43,6 +43,12 @@ img {
   display: block;
 }
 
+:focus-visible {
+  outline: 2px solid #2bdfff;
+  outline-offset: 5px;
+  border-radius: 0.5rem;
+}
+
 .botao {
   width: 20rem;
 }
@@ -68,6 +74,11 @@ img {
   margin-inline: auto;
   padding-inline: 10rem;
 }
+@media (max-width: 56.25em) {
+  .container {
+    padding-inline: 4rem;
+  }
+}
 
 .cabecalho {
   padding: 5rem 0;
@@ -80,7 +91,6 @@ img {
   gap: 2rem;
 }
 .cabecalho__logo {
-  flex: 1;
   color: #2bdfff;
   font-weight: 600;
   letter-spacing: 0.25em;
@@ -132,7 +142,6 @@ img {
   align-items: center;
   justify-content: end;
   gap: 2.5rem;
-  flex: 1;
 }
 .social__icone {
   min-width: 2rem;
@@ -147,6 +156,9 @@ img {
   transform: scale(1.1) translateY(-3px);
 }
 
+.hero {
+  padding-bottom: 12.5rem;
+}
 .hero__container {
   display: flex;
   flex-flow: row nowrap;
@@ -157,10 +169,7 @@ img {
 }
 @media (max-width: 56.25em) {
   .hero__container {
-    display: flex;
-    flex-flow: column nowrap;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
     gap: 2.5rem;
   }
 }
@@ -218,6 +227,18 @@ img {
     justify-content: center;
     gap: 1.6rem;
     text-align: center;
+  }
+}
+.hero__principal {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: start;
+  gap: 1rem;
+}
+@media (max-width: 56.25em) {
+  .hero__principal {
+    gap: 0.66rem;
   }
 }
 .hero__descricao {

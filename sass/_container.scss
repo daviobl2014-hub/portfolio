@@ -5,4 +5,8 @@
   max-width: $container-largura;
   margin-inline: auto;
   padding-inline: $container-espaco;
+
+  @include respond(tablet) {
+    padding-inline: 4rem;
+  }
 }

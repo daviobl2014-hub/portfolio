@@ -14,6 +14,7 @@ $container-espaco: 10rem;
 $container-largura: 160rem;
 $fonte-cabecalho: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
 $bp-tablet: 56.25em; // 900px
+$secao-espaco: 12.5rem;
 // Mixins
 
 @mixin flex(
@@ -47,6 +48,8 @@ $bp-tablet: 56.25em; // 900px
     @media (max-width: 30em) {
       @content;
     }
+  } @else {
+    @error "Breakpoint não definido: #{$tamanho}.";
   }
 }
 
