@@ -98,9 +98,16 @@ img {
 }
 .projeto__imagem {
   overflow: hidden;
+  position: relative;
 }
 .projeto__img {
   transition: transform 1s ease;
+}
+.projeto__player {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: 0;
 }
 .projeto__infos {
   display: flex;
@@ -113,7 +120,7 @@ img {
 .projeto__titulo {
   font-size: clamp(1.6rem, 0.57rem + 0.95vw, 2.4rem);
   font-weight: 600;
-  text-shadow: 5px 5px 20px black;
+  text-shadow: 5px 5px 20px #000;
 }
 .projeto__descricao {
   color: #a9afba;
@@ -166,6 +173,32 @@ img {
 .projeto__seta {
   display: inline-block;
   transition: transform 0.3s ease-out;
+}
+
+.player {
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.player__circulo {
+  display: grid;
+  place-items: center;
+  width: 10rem;
+  height: 10rem;
+  padding: 2.5rem;
+  background-color: rgba(11, 18, 22, 0.75);
+  border-radius: 100%;
+}
+@media (hover: hover) {
+  .player__circulo:hover .player__play {
+    transform: scale(1.1) translate(5px, 0px);
+  }
+}
+.player__play {
+  width: 3rem;
+  transform: scale(1) translate(5px, 0px);
+  transition: transform 0.2s ease-out;
 }
 
 .container {
@@ -417,7 +450,7 @@ img {
   justify-content: center;
   gap: 1.6rem;
   padding: 0 2rem;
-  text-shadow: 5px 5px 20px black;
+  text-shadow: 5px 5px 20px #000;
 }
 .projetos__secao {
   font-size: clamp(5.8rem, 1.37rem + 12.31vw, 25rem);

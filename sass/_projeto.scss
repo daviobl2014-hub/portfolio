@@ -18,10 +18,18 @@
 
   &__imagem {
     overflow: hidden;
+    position: relative;
   }
 
   &__img {
     transition: transform 1s ease;
+  }
+
+  &__player {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inset: 0;
   }
 
   &__infos {

@@ -1,0 +1,28 @@
+@use 'variaveis' as *;
+
+.player {
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  &__circulo {
+    display: grid;
+    place-items: center;
+    width: 10rem;
+    height: 10rem;
+    padding: 2.5rem;
+    background-color: $cor-transparente;
+    border-radius: 100%;
+
+    @include hover {
+      .player__play {
+        transform: scale(1.1) translate(5px, 0px);
+      }
+    }
+  }
+  &__play {
+    width: 3rem;
+    transform: scale(1) translate(5px, 0px);
+    transition: transform 0.2s ease-out;
+  }
+}
