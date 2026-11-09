@@ -8,7 +8,9 @@ $cor-cinza: #a9afba;
 $cor-azul: #2bdfff;
 $cor-rosa: #f97998;
 $cor-rosa-escuro: #ff2b75;
-
+$cor-card: #1a1d23;
+$cor-bg-azul: rgba(2, 19, 34, 0.7);
+$sombra-texto: 5px 5px 20px black;
 $altura-cabecalho: 13.5rem;
 $container-espaco: 10rem;
 $container-largura: 160rem;
@@ -53,6 +55,14 @@ $secao-espaco: 12.5rem;
   }
 }
 
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
 %botao {
   display: inline-block;
   background-color: $cor-cinza;
@@ -70,7 +80,7 @@ $secao-espaco: 12.5rem;
   text-decoration: none;
   text-align: center;
 
-  &:hover {
+  @include hover {
     transform: scale(0.95) translateY(0.2rem);
   }
 }
