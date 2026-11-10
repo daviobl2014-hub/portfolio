@@ -15,11 +15,33 @@ $sombra-texto: 5px 5px 20px $cor-preto-bg;
 $altura-cabecalho: 13.5rem;
 $container-espaco: 10rem;
 $container-largura: 160rem;
+$texto-secao: clamp(5.8rem, 1.37rem + 12.31vw, 25rem);
+$fonte-titulo-secao: clamp(2rem, -0.25rem + 2.88vw, 3.9rem);
+$fonte-subtitulo: clamp(1.28rem, 0.64rem + 0.89vw, 2.35rem);
 $fonte-cabecalho: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
 $bp-tablet: 56.25em; // 900px
 $secao-espaco: 12.5rem;
-// Mixins
 
+$gradientes-ferramentas: (
+  html: conic-gradient(#ff3a00 0%, #f38b65 50%, #ff3a00 100%),
+  css: conic-gradient(#3369b1 0%, #479fd7 50%, #3369b1 100%),
+  figma: conic-gradient(
+      #f24e1e 0%,
+      #ff7262 20%,
+      #a259ff 40%,
+      #1abcfe 60%,
+      #0acf83 80%,
+      #f24e1e 100%
+    ),
+  sass: linear-gradient(#cc6699, #cc6699),
+  javascript: linear-gradient(#f7df1e, #f7df1e),
+  bootstrap: linear-gradient(#7952b3, #7952b3),
+  tailwind: linear-gradient(#38bdf8, #38bdf8),
+  claude: linear-gradient(#d97757, #d97757),
+  github: linear-gradient(#ffffff, #ffffff),
+);
+
+// Mixins
 @mixin flex(
   $direction: row,
   $wrap: nowrap,
@@ -32,6 +54,13 @@ $secao-espaco: 12.5rem;
   align-items: $align;
   justify-content: $justify;
   gap: $gap;
+}
+
+@mixin borda-gradiente($gradiente, $espessura: 2px, $fundo: $cor-preto-bg) {
+  border: $espessura solid transparent;
+  background:
+    linear-gradient($fundo, $fundo) padding-box,
+    $gradiente border-box;
 }
 
 @mixin respond($tamanho) {

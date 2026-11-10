@@ -59,12 +59,19 @@
 
 .social {
   @include flex($gap: 2.5rem, $align: center, $justify: end);
+  @include respond(tablet) {
+    gap: 1.28rem;
+  }
 
   &__icone {
-    min-width: 2rem;
-    width: 1.6em;
+    min-width: 1.3rem;
+    width: 1.4em;
     height: auto;
     object-fit: contain;
+
+    @include respond(tablet) {
+      width: 1.1em;
+    }
   }
 
   &__item {

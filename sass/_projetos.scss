@@ -6,7 +6,7 @@
     min-height: calc(100vh - $altura-cabecalho);
 
     @include respond(tablet) {
-      gap: 2.5rem;
+      gap: 2rem;
     }
   }
 
@@ -23,7 +23,7 @@
   }
 
   &__secao {
-    font-size: clamp(5.8rem, 1.37rem + 12.31vw, 25rem);
+    font-size: $texto-secao;
     font-weight: 900;
     text-transform: uppercase;
     color: $cor-bg-azul;
@@ -34,7 +34,7 @@
   &__titulo {
     position: absolute;
     bottom: 1rem;
-    font-size: clamp(2rem, -0.25rem + 2.88vw, 3.9rem);
+    font-size: $fonte-titulo-secao;
     font-weight: 700;
     letter-spacing: 0.055em;
     text-align: center;
@@ -55,6 +55,7 @@
 
     @include respond(tablet) {
       grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
     }
 
     & > * {

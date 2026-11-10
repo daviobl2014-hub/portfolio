@@ -8,20 +8,15 @@
 
     @include respond(tablet) {
       flex-direction: column;
-      gap: 2.5rem;
+      gap: 2rem;
     }
   }
 
   &__imagem {
-    width: 70rem;
-    max-width: 600px;
-    height: auto;
+    max-width: 70rem;
   }
   &__img {
     min-width: 35rem;
-    width: 100%;
-    height: auto;
-    object-fit: cover;
   }
 
   &__funcao {
@@ -42,7 +37,7 @@
     @include respond(tablet) {
       @include flex(
         $direction: column,
-        $gap: 1.6rem,
+        $gap: 2rem,
         $align: center,
         $justify: center
       );
@@ -55,7 +50,7 @@
     @include respond(tablet) {
       @include flex(
         $direction: column,
-        $gap: 1.6rem,
+        $gap: 1.28rem,
         $align: center,
         $justify: center
       );
@@ -93,7 +88,7 @@
   &__subtitulo {
     width: 100%;
     text-wrap: balance;
-    font-size: clamp(1.28rem, 0.64rem + 0.89vw, 2.35rem);
+    font-size: $fonte-subtitulo;
     line-height: 1.5;
     font-weight: 400;
     color: $cor-cinza;

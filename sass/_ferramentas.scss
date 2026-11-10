@@ -1,0 +1,109 @@
+@use 'variaveis' as *;
+
+.ferramentas {
+  padding-bottom: $secao-espaco;
+  @include flex($direction: column, $gap: 1.28rem);
+
+  &__container {
+    @include flex($align: center, $gap: 2.4rem);
+
+    @include respond(tablet) {
+      flex-direction: column;
+      gap: 2rem;
+    }
+  }
+
+  &__secao {
+    text-align: center;
+    font-size: calc($texto-secao / 1.2);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: $cor-bg-azul;
+    opacity: 0.7;
+    line-height: 1;
+  }
+
+  &__imagem {
+    max-width: 100rem;
+    height: auto;
+  }
+  &__img {
+    max-width: 90rem;
+    min-width: 35rem;
+    margin-inline: auto;
+
+    @include respond(tablet) {
+      max-width: 50rem;
+    }
+  }
+
+  &__texto {
+    @include flex($direction: column, $gap: 2.4rem);
+    text-shadow: $sombra-texto;
+    @include respond(tablet) {
+      align-items: center;
+      gap: 2rem;
+    }
+  }
+
+  &__infos {
+    @include flex($direction: column, $gap: 1.6rem);
+    @include respond(tablet) {
+      align-items: center;
+      width: 66%;
+      text-align: center;
+    }
+  }
+
+  &__titulo {
+    font-size: $fonte-titulo-secao;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+
+    &--destaque {
+      color: $cor-rosa;
+    }
+  }
+
+  &__subtitulo {
+    width: 100%;
+    font-size: $fonte-subtitulo;
+    text-wrap: pretty;
+    line-height: 1.5;
+    font-weight: 400;
+    color: $cor-branco;
+
+    &--destaque {
+      color: $cor-azul;
+    }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+    list-style: none;
+    padding: 0;
+
+    @include respond(tablet) {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 50rem;
+    }
+  }
+
+  &__card {
+    font-size: $fonte-cabecalho;
+    padding: 0.75em 1.5em;
+    border: 2px solid $cor-cinza;
+    border-radius: 2rem;
+    text-align: center;
+
+    @each $nome, $cor-gradiente in $gradientes-ferramentas {
+      &--#{$nome} {
+        @include borda-gradiente($cor-gradiente);
+      }
+    }
+  }
+}
