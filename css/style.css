@@ -21,6 +21,17 @@
   }
 }
 
+.ferramentas__secao, .projetos__secao {
+  font-size: clamp(5.8rem, 1.37rem + 12.31vw, 25rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  opacity: 0.7;
+  line-height: 1;
+  background-image: linear-gradient(180deg, #021322 0%, rgba(2, 19, 34, 0.8) 50%, rgba(2, 19, 34, 0.4) 70%, #000 100%);
+  background-clip: text;
+  color: transparent;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -451,7 +462,7 @@ img {
   flex-flow: column nowrap;
   align-items: center;
   justify-content: start;
-  gap: 0;
+  gap: 1.6rem;
   min-height: calc(100vh - 13.5rem);
 }
 @media (max-width: 56.25em) {
@@ -467,23 +478,15 @@ img {
   justify-content: center;
   gap: 1.6rem;
   padding: 0 2rem;
-  text-shadow: 5px 5px 20px #000;
-}
-.projetos__secao {
-  font-size: clamp(5.8rem, 1.37rem + 12.31vw, 25rem);
-  font-weight: 900;
-  text-transform: uppercase;
-  color: rgba(2, 19, 34, 0.7);
-  opacity: 0.7;
-  line-height: 1;
 }
 .projetos__titulo {
   position: absolute;
-  bottom: 1rem;
+  bottom: 0;
   font-size: clamp(2rem, -0.25rem + 2.88vw, 3.9rem);
   font-weight: 700;
   letter-spacing: 0.055em;
   text-align: center;
+  text-shadow: 5px 5px 20px #000;
 }
 .projetos__titulo--destaque {
   color: #f97998;
@@ -511,6 +514,16 @@ img {
   grid-column: 2;
 }
 
+@property --angulo {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes girar-brilho {
+  to {
+    --angulo: 360deg;
+  }
+}
 .ferramentas {
   padding-bottom: 12.5rem;
   display: flex;
@@ -535,20 +548,13 @@ img {
 .ferramentas__secao {
   text-align: center;
   font-size: calc(clamp(5.8rem, 1.37rem + 12.31vw, 25rem) / 1.2);
-  font-weight: 900;
-  text-transform: uppercase;
-  color: rgba(2, 19, 34, 0.7);
-  opacity: 0.7;
-  line-height: 1;
 }
 .ferramentas__imagem {
   max-width: 100rem;
-  height: auto;
 }
 .ferramentas__img {
   max-width: 90rem;
   min-width: 35rem;
-  margin-inline: auto;
 }
 @media (max-width: 56.25em) {
   .ferramentas__img {
@@ -623,42 +629,62 @@ img {
   border: 2px solid #a9afba;
   border-radius: 2rem;
   text-align: center;
+  animation: girar-brilho 4s linear infinite;
 }
 .ferramentas__card--html {
-  border: 2px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(#ff3a00 0%, #f38b65 50%, #ff3a00 100%) border-box;
+  border: 5px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, conic-gradient(#ff3a00 0%, #f38b65 50%, #ff3a00 100%) border-box;
+  animation-delay: -0s;
 }
 .ferramentas__card--css {
-  border: 2px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(#3369b1 0%, #479fd7 50%, #3369b1 100%) border-box;
+  border: 5px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, conic-gradient(#3369b1 0%, #479fd7 50%, #3369b1 100%) border-box;
+  animation-delay: -0.5s;
 }
 .ferramentas__card--figma {
-  border: 2px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(#f24e1e 0%, #ff7262 20%, #a259ff 40%, #1abcfe 60%, #0acf83 80%, #f24e1e 100%) border-box;
+  border: 5px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, conic-gradient(#f24e1e 0%, #ff7262 20%, #a259ff 40%, #1abcfe 60%, #0acf83 80%, #f24e1e 100%) border-box;
+  animation-delay: -1s;
 }
 .ferramentas__card--sass {
-  border: 2px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, linear-gradient(#cc6699, #cc6699) border-box;
+  border: 5px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#cc6699, #cc6699) border-box;
+  animation-delay: -1.5s;
 }
 .ferramentas__card--javascript {
-  border: 2px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, linear-gradient(#f7df1e, #f7df1e) border-box;
+  border: 5px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#f7df1e, #f7df1e) border-box;
+  animation-delay: -2s;
 }
 .ferramentas__card--bootstrap {
-  border: 2px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, linear-gradient(#7952b3, #7952b3) border-box;
+  border: 5px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#7952b3, #7952b3) border-box;
+  animation-delay: -2.5s;
 }
 .ferramentas__card--tailwind {
-  border: 2px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, linear-gradient(#38bdf8, #38bdf8) border-box;
+  border: 5px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#2298bd, #0ed7b5) border-box;
+  animation-delay: -3s;
 }
 .ferramentas__card--claude {
-  border: 2px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, linear-gradient(#d97757, #d97757) border-box;
+  border: 5px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#d97757, #d97757) border-box;
+  animation-delay: -3.5s;
 }
 .ferramentas__card--github {
-  border: 2px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, linear-gradient(#ffffff, #ffffff) border-box;
+  border: 5px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(43, 223, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#ffffff, #ffffff) border-box;
+  animation-delay: -4s;
+}
+@media (max-width: 56.25em) {
+  .ferramentas__card {
+    border-width: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ferramentas__card {
+    animation: none;
+  }
 }
 
 /*# sourceMappingURL=style.css.map */

@@ -1,5 +1,17 @@
 @use 'variaveis' as *;
 
+@property --angulo {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes girar-brilho {
+  to {
+    --angulo: 360deg;
+  }
+}
+
 .ferramentas {
   padding-bottom: $secao-espaco;
   @include flex($direction: column, $gap: 1.28rem);
@@ -14,23 +26,17 @@
   }
 
   &__secao {
+    @extend %titulo-secao;
     text-align: center;
     font-size: calc($texto-secao / 1.2);
-    font-weight: 900;
-    text-transform: uppercase;
-    color: $cor-bg-azul;
-    opacity: 0.7;
-    line-height: 1;
   }
 
   &__imagem {
     max-width: 100rem;
-    height: auto;
   }
   &__img {
     max-width: 90rem;
     min-width: 35rem;
-    margin-inline: auto;
 
     @include respond(tablet) {
       max-width: 50rem;
@@ -99,11 +105,34 @@
     border: 2px solid $cor-cinza;
     border-radius: 2rem;
     text-align: center;
+    animation: girar-brilho 4s linear infinite;
+    $i: 0;
 
     @each $nome, $cor-gradiente in $gradientes-ferramentas {
       &--#{$nome} {
-        @include borda-gradiente($cor-gradiente);
+        $cor-brilho: $cor-branco;
+
+        @if $nome == github {
+          $cor-brilho: $cor-azul;
+        }
+
+        @include borda-gradiente(
+          $cor-gradiente,
+          $espessura: 5px,
+          $brilho: $cor-brilho
+        );
+        animation-delay: $i * -0.5s;
       }
+
+      $i: $i + 1;
+    }
+
+    @include respond(tablet) {
+      border-width: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
     }
   }
 }

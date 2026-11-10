@@ -2,7 +2,7 @@
 .projetos {
   padding-bottom: $secao-espaco;
   &__container {
-    @include flex($direction: column, $align: center);
+    @include flex($direction: column, $gap: 1.6rem, $align: center);
     min-height: calc(100vh - $altura-cabecalho);
 
     @include respond(tablet) {
@@ -19,25 +19,20 @@
       $gap: 1.6rem
     );
     padding: 0 2rem;
-    text-shadow: $sombra-texto;
   }
 
   &__secao {
-    font-size: $texto-secao;
-    font-weight: 900;
-    text-transform: uppercase;
-    color: $cor-bg-azul;
-    opacity: 0.7;
-    line-height: 1;
+    @extend %titulo-secao;
   }
 
   &__titulo {
     position: absolute;
-    bottom: 1rem;
+    bottom: 0;
     font-size: $fonte-titulo-secao;
     font-weight: 700;
     letter-spacing: 0.055em;
     text-align: center;
+    text-shadow: $sombra-texto;
 
     &--destaque {
       color: $cor-rosa;
