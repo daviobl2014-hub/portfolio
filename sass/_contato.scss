@@ -1,0 +1,132 @@
+@use 'variaveis' as *;
+
+.contato {
+  padding-bottom: $secao-espaco;
+
+  &__container {
+    @include flex($direction: column);
+  }
+  &__bloco {
+    @include flex($gap: 2.5rem, $align: center);
+    @include respond(tablet) {
+      flex-direction: column;
+    }
+  }
+
+  &__secao {
+    @extend %titulo-secao;
+    position: relative;
+    top: 2.5rem;
+    @include respond(tablet) {
+      text-align: center;
+    }
+  }
+
+  &__imagem {
+    flex: 1;
+  }
+
+  &__img {
+    max-height: 60rem;
+    min-width: 25rem;
+    @include respond(tablet) {
+      max-width: 50rem;
+    }
+  }
+
+  &__bloco-texto {
+    @include flex($direction: column, $gap: 2.5rem);
+    width: 100%;
+    max-width: 75rem;
+    flex: 1.5;
+  }
+
+  &__texto {
+    @include flex($direction: column, $gap: 1.6rem);
+    max-width: 70rem;
+    @include respond(tablet) {
+      text-align: center;
+    }
+  }
+
+  &__titulo {
+    @extend %chamada-secao;
+  }
+  &__destaque {
+    color: $cor-rosa;
+  }
+
+  &__subtitulo {
+    @extend %paragrafo-secao;
+    color: $cor-cinza;
+    text-wrap: wrap;
+  }
+
+  &__realce {
+    color: $cor-branco;
+    display: block;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+    list-style: none;
+    padding: 0;
+
+    & > :last-child {
+      grid-column: 1/-1;
+    }
+
+    @include respond(notebook) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      & > :last-child {
+        grid-column: auto;
+      }
+    }
+  }
+  &__botao {
+    width: 100%;
+  }
+
+  &__card {
+    @extend %card;
+    font-size: $fonte-cabecalho;
+    padding: 2rem;
+    @include flex($direction: column, $gap: 1.28rem);
+  }
+
+  &__curriculo {
+    @include flex($justify: space-between, $gap: 1.28rem);
+    @include respond(notebook) {
+      flex-direction: column;
+    }
+  }
+
+  &__card-titulo {
+    font-size: clamp(1.4rem, 0.55rem + 0.95vw, 2.4rem);
+    font-weight: 600;
+    text-shadow: $sombra-texto;
+    color: $cor-azul;
+    text-wrap: nowrap;
+    &--rosa {
+      color: $cor-rosa-escuro;
+    }
+
+    &--verde {
+      color: $cor-verde;
+    }
+
+    &--branco {
+      color: $cor-branco;
+    }
+  }
+  &__card-texto {
+    text-wrap: balance;
+
+    &--cinza {
+      color: $cor-cinza;
+    }
+  }
+}

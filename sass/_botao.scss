@@ -22,4 +22,32 @@
       color: color.adjust($cor-azul, $lightness: 20%);
     }
   }
+
+  &--rosa {
+    background-color: $cor-rosa-escuro;
+
+    @include hover {
+      background-color: color.adjust($cor-rosa-escuro, $lightness: 10%);
+    }
+  }
+
+  &--verde {
+    background-color: transparent;
+    color: $cor-verde;
+    border-color: $cor-verde;
+    @include hover {
+      border-color: color.adjust($cor-verde, $lightness: 20%);
+      color: color.adjust($cor-verde, $lightness: 20%);
+    }
+  }
+
+  &--branco {
+    background-color: transparent;
+    color: $cor-branco;
+    border-color: $cor-branco;
+    @include hover {
+      border-color: color.adjust($cor-cinza, $lightness: 20%);
+      color: color.adjust($cor-cinza, $lightness: 20%);
+    }
+  }
 }

@@ -8,6 +8,7 @@ $cor-cinza: #a9afba;
 $cor-azul: #2bdfff;
 $cor-rosa: #f97998;
 $cor-rosa-escuro: #ff2b75;
+$cor-verde: #25d366;
 $cor-card: #1a1d23;
 $cor-bg-azul: rgba(2, 19, 34, 0.7);
 $cor-transparente: rgba(11, 18, 22, 0.75);
@@ -19,8 +20,9 @@ $texto-secao: clamp(5.8rem, 1.37rem + 12.31vw, 25rem);
 $fonte-titulo-secao: clamp(2rem, -0.25rem + 2.88vw, 3.9rem);
 $fonte-subtitulo: clamp(1.28rem, 0.64rem + 0.89vw, 2.35rem);
 $fonte-cabecalho: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
-$bp-tablet: 56.25em; // 900px
-$secao-espaco: 12.5rem;
+$secao-espaco: clamp(7.63rem, -0.487rem + 9.02vw, 12.5rem);
+$bp-tablet: 64em; //1024
+$bp-notebook: 93.75em; //1500
 
 $gradientes-ferramentas: (
   html: conic-gradient(#ff3a00 0%, #f38b65 50%, #ff3a00 100%),
@@ -77,18 +79,18 @@ $gradientes-ferramentas: (
 
 @mixin respond($tamanho) {
   @if $tamanho == notebook {
-    @media (max-width: 60.625em) {
+    @media (max-width: $bp-notebook) {
       @content;
     }
   } @else if $tamanho == tablet {
     @media (max-width: $bp-tablet) {
       @content;
     }
-  } @else if $tamanho == small {
+  } @else if $tamanho == mobile {
     @media (max-width: 48.125em) {
       @content;
     }
-  } @else if $tamanho == tiny {
+  } @else if $tamanho == small-mobile {
     @media (max-width: 30em) {
       @content;
     }
@@ -142,4 +144,24 @@ $gradientes-ferramentas: (
   );
   background-clip: text;
   color: transparent;
+}
+
+%chamada-secao {
+  font-size: $fonte-titulo-secao;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-shadow: $sombra-texto;
+}
+
+%paragrafo-secao {
+  font-size: $fonte-subtitulo;
+  line-height: 1.5;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+%card {
+  background-color: $cor-card;
+  border-radius: 2rem;
+  box-shadow: inset 0 10px 10px rgba(0, 0, 0, 0.5);
 }

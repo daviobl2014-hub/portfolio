@@ -79,25 +79,20 @@
     font-weight: 700;
     letter-spacing: 0.055em;
     color: $cor-branco;
-
-    &--destaque {
-      color: $cor-rosa-escuro;
-    }
   }
 
+  &__destaque {
+    color: $cor-rosa-escuro;
+  }
   &__subtitulo {
+    @extend %paragrafo-secao;
     width: 100%;
-    text-wrap: balance;
-    font-size: $fonte-subtitulo;
-    line-height: 1.5;
-    font-weight: 400;
     color: $cor-cinza;
     max-width: 75rem;
     min-width: 45rem;
-
-    &--realce {
-      color: $cor-branco;
-    }
+  }
+  &__realce {
+    color: $cor-branco;
   }
 
   &__botoes {

@@ -17,7 +17,7 @@
   @include flex($direction: column, $gap: 1.28rem);
 
   &__container {
-    @include flex($align: center, $gap: 2.4rem);
+    @include flex($align: center, $gap: 2.5rem);
 
     @include respond(tablet) {
       flex-direction: column;
@@ -44,8 +44,7 @@
   }
 
   &__texto {
-    @include flex($direction: column, $gap: 2.4rem);
-    text-shadow: $sombra-texto;
+    @include flex($direction: column, $gap: 2.5rem);
     @include respond(tablet) {
       align-items: center;
       gap: 2rem;
@@ -62,26 +61,19 @@
   }
 
   &__titulo {
-    font-size: $fonte-titulo-secao;
-    font-weight: 700;
-    letter-spacing: 0.055em;
-
-    &--destaque {
-      color: $cor-rosa;
-    }
+    @extend %chamada-secao;
+  }
+  &__destaque {
+    color: $cor-rosa;
   }
 
   &__subtitulo {
-    width: 100%;
-    font-size: $fonte-subtitulo;
+    @extend %paragrafo-secao;
     text-wrap: pretty;
-    line-height: 1.5;
-    font-weight: 400;
     color: $cor-branco;
-
-    &--destaque {
-      color: $cor-azul;
-    }
+  }
+  &__realce {
+    color: $cor-azul;
   }
 
   &__cards {

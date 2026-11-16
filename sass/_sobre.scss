@@ -1,0 +1,91 @@
+@use 'variaveis' as *;
+
+.sobre {
+  padding-bottom: $secao-espaco;
+
+  &__container {
+    @include flex($justify: space-evenly, $align: center, $gap: 2.5rem);
+
+    @include respond(tablet) {
+      flex-direction: column;
+    }
+  }
+
+  &__secao {
+    @extend %titulo-secao;
+    font-size: calc($texto-secao / 1.2);
+  }
+
+  &__img {
+    max-height: 55rem;
+    min-width: 25rem;
+    @include respond(tablet) {
+      max-width: 50rem;
+    }
+  }
+
+  &__bloco-texto {
+    @include flex($direction: column, $gap: 2.5rem);
+    @include respond(tablet) {
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  &__texto {
+    @include flex($direction: column, $gap: 1.6rem);
+    max-width: 70rem;
+  }
+
+  &__infos {
+    position: relative;
+  }
+
+  &__titulo {
+    position: absolute;
+    bottom: 0;
+    @extend %chamada-secao;
+    width: 100%;
+    @include respond(tablet) {
+      text-align: center;
+    }
+  }
+  &__destaque {
+    color: $cor-rosa;
+  }
+
+  &__subtitulo {
+    @extend %paragrafo-secao;
+    color: $cor-cinza;
+  }
+
+  &__cards {
+    @include flex($gap: 2rem);
+    max-width: 70rem;
+    list-style: none;
+    padding: 0;
+
+    @include respond(tablet) {
+      text-align: start;
+    }
+  }
+
+  &__card {
+    @extend %card;
+    flex: 1;
+    padding: 2rem;
+    @include flex($direction: column, $gap: 1.28rem);
+  }
+
+  &__card-titulo {
+    font-size: clamp(1.4rem, 0.55rem + 0.95vw, 2.4rem);
+    font-weight: 600;
+    text-shadow: $sombra-texto;
+    color: $cor-azul;
+    text-wrap: nowrap;
+  }
+  &__card-texto {
+    text-wrap: balance;
+  }
+}
