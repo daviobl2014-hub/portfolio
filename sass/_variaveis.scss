@@ -2,6 +2,7 @@
 // Esse arquivo contém variables, functions, mixins, includes
 // -----------------------------------------------------------------------------
 $cor-preto-bg: #000;
+$cor-fundo: rgb(2, 19, 34);
 $cor-preto: #1a1b1f;
 $cor-branco: #fff;
 $cor-cinza: #a9afba;
@@ -61,7 +62,7 @@ $gradientes-ferramentas: (
 @mixin borda-gradiente(
   $gradiente,
   $espessura: 2px,
-  $fundo: $cor-preto-bg,
+  $fundo: $cor-fundo,
   $brilho: $cor-branco
 ) {
   border: $espessura solid transparent;

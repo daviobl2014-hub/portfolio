@@ -13,6 +13,13 @@
 
   &__secao {
     @extend %titulo-secao;
+    background-image: linear-gradient(
+      180deg,
+      rgba($cor-preto-bg, 1) 0%,
+      rgba($cor-preto-bg, 0.8) 50%,
+      rgba($cor-preto-bg, 0.4) 70%,
+      $cor-bg-azul 100%
+    );
     font-size: calc($texto-secao / 1.2);
   }
 

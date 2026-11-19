@@ -8,6 +8,7 @@
 
 html {
   font-size: 62.5%;
+  scroll-behavior: smooth;
 
   // @include respond(big) {
   //   font-size: 56.75%;
@@ -19,7 +20,12 @@ body {
   font-size: 1.6rem;
   line-height: 1.2;
   color: $cor-branco;
-  background-color: $cor-preto-bg;
+  background: linear-gradient(
+    180deg,
+    rgba($cor-preto-bg, 1) 0%,
+    rgba($cor-bg-azul, 1) 50%,
+    rgba($cor-preto-bg, 1) 100%
+  );
 }
 
 img {

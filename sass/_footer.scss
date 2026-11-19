@@ -1,0 +1,22 @@
+@use 'variaveis' as *;
+
+.rodape {
+  padding-block: 2rem;
+  background: linear-gradient(
+    180deg,
+    rgba($cor-preto-bg, 1) 0%,
+    rgba($cor-bg-azul, 1) 100%
+  );
+  &__container {
+    @include flex($gap: 2rem, $justify: space-between, $align: end);
+  }
+
+  &__seta {
+    width: 5.5rem;
+  }
+
+  &__texto {
+    font-size: $fonte-cabecalho;
+    color: $cor-cinza;
+  }
+}

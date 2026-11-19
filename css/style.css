@@ -21,7 +21,7 @@
   }
 }
 
-.sobre__secao, .ferramentas__secao, .projetos__secao, .contato__secao {
+.contato__secao, .sobre__secao, .ferramentas__secao, .projetos__secao {
   font-size: clamp(5.8rem, 1.37rem + 12.31vw, 25rem);
   font-weight: 900;
   text-transform: uppercase;
@@ -32,21 +32,21 @@
   color: transparent;
 }
 
-.sobre__titulo, .ferramentas__titulo, .projetos__titulo, .contato__titulo {
+.contato__titulo, .sobre__titulo, .ferramentas__titulo, .projetos__titulo {
   font-size: clamp(2rem, -0.25rem + 2.88vw, 3.9rem);
   font-weight: 700;
   letter-spacing: 0.055em;
   text-shadow: 5px 5px 20px #000;
 }
 
-.sobre__subtitulo, .ferramentas__subtitulo, .hero__subtitulo, .contato__subtitulo {
+.contato__subtitulo, .sobre__subtitulo, .ferramentas__subtitulo, .hero__subtitulo {
   font-size: clamp(1.28rem, 0.64rem + 0.89vw, 2.35rem);
   line-height: 1.5;
   font-weight: 400;
   text-wrap: balance;
 }
 
-.sobre__card, .contato__card, .projeto {
+.contato__card, .sobre__card, .projeto {
   background-color: #1a1d23;
   border-radius: 2rem;
   box-shadow: inset 0 10px 10px rgba(0, 0, 0, 0.5);
@@ -60,6 +60,7 @@
 
 html {
   font-size: 62.5%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -67,7 +68,7 @@ body {
   font-size: 1.6rem;
   line-height: 1.2;
   color: #fff;
-  background-color: #000;
+  background: linear-gradient(180deg, black 0%, #021322 50%, black 100%);
 }
 
 img {
@@ -373,145 +374,22 @@ img {
   }
 }
 
-.contato {
-  padding-bottom: clamp(7.63rem, -0.487rem + 9.02vw, 12.5rem);
+.rodape {
+  padding-block: 2rem;
+  background: linear-gradient(180deg, black 0%, #021322 100%);
 }
-.contato__container {
-  display: flex;
-  flex-flow: column nowrap;
-  align-items: stretch;
-  justify-content: start;
-  gap: 0;
-}
-.contato__bloco {
+.rodape__container {
   display: flex;
   flex-flow: row nowrap;
-  align-items: center;
-  justify-content: start;
-  gap: 2.5rem;
-}
-@media (max-width: 64em) {
-  .contato__bloco {
-    flex-direction: column;
-  }
-}
-.contato__secao {
-  position: relative;
-  top: 2.5rem;
-}
-@media (max-width: 64em) {
-  .contato__secao {
-    text-align: center;
-  }
-}
-.contato__imagem {
-  flex: 1;
-}
-.contato__img {
-  max-height: 60rem;
-  min-width: 25rem;
-}
-@media (max-width: 64em) {
-  .contato__img {
-    max-width: 50rem;
-  }
-}
-.contato__bloco-texto {
-  display: flex;
-  flex-flow: column nowrap;
-  align-items: stretch;
-  justify-content: start;
-  gap: 2.5rem;
-  width: 100%;
-  max-width: 75rem;
-  flex: 1.5;
-}
-.contato__texto {
-  display: flex;
-  flex-flow: column nowrap;
-  align-items: stretch;
-  justify-content: start;
-  gap: 1.6rem;
-  max-width: 70rem;
-}
-@media (max-width: 64em) {
-  .contato__texto {
-    text-align: center;
-  }
-}
-.contato__destaque {
-  color: #f97998;
-}
-.contato__subtitulo {
-  color: #a9afba;
-  text-wrap: wrap;
-}
-.contato__realce {
-  color: #fff;
-  display: block;
-}
-.contato__cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.6rem;
-  list-style: none;
-  padding: 0;
-}
-.contato__cards > :last-child {
-  grid-column: 1/-1;
-}
-@media (max-width: 93.75em) {
-  .contato__cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .contato__cards > :last-child {
-    grid-column: auto;
-  }
-}
-.contato__botao {
-  width: 100%;
-}
-.contato__card {
-  font-size: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
-  padding: 2rem;
-  display: flex;
-  flex-flow: column nowrap;
-  align-items: stretch;
-  justify-content: start;
-  gap: 1.28rem;
-}
-.contato__curriculo {
-  display: flex;
-  flex-flow: row nowrap;
-  align-items: stretch;
+  align-items: end;
   justify-content: space-between;
-  gap: 1.28rem;
+  gap: 2rem;
 }
-@media (max-width: 93.75em) {
-  .contato__curriculo {
-    flex-direction: column;
-  }
+.rodape__seta {
+  width: 5.5rem;
 }
-.contato__card-titulo {
-  font-size: clamp(1.4rem, 0.55rem + 0.95vw, 2.4rem);
-  font-weight: 600;
-  text-shadow: 5px 5px 20px #000;
-  color: #2bdfff;
-  text-wrap: nowrap;
-}
-.contato__card-titulo--rosa {
-  color: #ff2b75;
-}
-.contato__card-titulo--verde {
-  color: #25d366;
-}
-.contato__card-titulo--branco {
-  color: #fff;
-}
-.contato__card-texto {
-  text-wrap: balance;
-}
-.contato__card-texto--cinza {
+.rodape__texto {
+  font-size: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
   color: #a9afba;
 }
 
@@ -725,6 +603,7 @@ img {
   }
 }
 .ferramentas__secao {
+  background-image: linear-gradient(180deg, black 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0.4) 70%, rgba(2, 19, 34, 0.7) 100%);
   text-align: center;
   font-size: calc(clamp(5.8rem, 1.37rem + 12.31vw, 25rem) / 1.2);
 }
@@ -763,7 +642,7 @@ img {
 @media (max-width: 64em) {
   .ferramentas__infos {
     align-items: center;
-    width: 66%;
+    width: 100%;
     text-align: center;
   }
 }
@@ -771,11 +650,16 @@ img {
   color: #f97998;
 }
 .ferramentas__subtitulo {
-  text-wrap: pretty;
+  text-wrap: wrap;
   color: #fff;
 }
 .ferramentas__realce {
   color: #2bdfff;
+}
+@media (max-width: 64em) {
+  .ferramentas__realce {
+    display: block;
+  }
 }
 .ferramentas__cards {
   display: grid;
@@ -802,47 +686,47 @@ img {
 }
 .ferramentas__card--html {
   border: 5px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, conic-gradient(#ff3a00 0%, #f38b65 50%, #ff3a00 100%) border-box;
+  background: linear-gradient(rgb(2, 19, 34), rgb(2, 19, 34)) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, conic-gradient(#ff3a00 0%, #f38b65 50%, #ff3a00 100%) border-box;
   animation-delay: -0s;
 }
 .ferramentas__card--css {
   border: 5px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, conic-gradient(#3369b1 0%, #479fd7 50%, #3369b1 100%) border-box;
+  background: linear-gradient(rgb(2, 19, 34), rgb(2, 19, 34)) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, conic-gradient(#3369b1 0%, #479fd7 50%, #3369b1 100%) border-box;
   animation-delay: -0.5s;
 }
 .ferramentas__card--figma {
   border: 5px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, conic-gradient(#f24e1e 0%, #ff7262 20%, #a259ff 40%, #1abcfe 60%, #0acf83 80%, #f24e1e 100%) border-box;
+  background: linear-gradient(rgb(2, 19, 34), rgb(2, 19, 34)) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, conic-gradient(#f24e1e 0%, #ff7262 20%, #a259ff 40%, #1abcfe 60%, #0acf83 80%, #f24e1e 100%) border-box;
   animation-delay: -1s;
 }
 .ferramentas__card--sass {
   border: 5px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#cc6699, #cc6699) border-box;
+  background: linear-gradient(rgb(2, 19, 34), rgb(2, 19, 34)) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#cc6699, #cc6699) border-box;
   animation-delay: -1.5s;
 }
 .ferramentas__card--javascript {
   border: 5px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#f7df1e, #f7df1e) border-box;
+  background: linear-gradient(rgb(2, 19, 34), rgb(2, 19, 34)) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#f7df1e, #f7df1e) border-box;
   animation-delay: -2s;
 }
 .ferramentas__card--bootstrap {
   border: 5px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#7952b3, #7952b3) border-box;
+  background: linear-gradient(rgb(2, 19, 34), rgb(2, 19, 34)) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#7952b3, #7952b3) border-box;
   animation-delay: -2.5s;
 }
 .ferramentas__card--tailwind {
   border: 5px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#2298bd, #0ed7b5) border-box;
+  background: linear-gradient(rgb(2, 19, 34), rgb(2, 19, 34)) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#2298bd, #0ed7b5) border-box;
   animation-delay: -3s;
 }
 .ferramentas__card--claude {
   border: 5px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#d97757, #d97757) border-box;
+  background: linear-gradient(rgb(2, 19, 34), rgb(2, 19, 34)) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(255, 255, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#d97757, #d97757) border-box;
   animation-delay: -3.5s;
 }
 .ferramentas__card--github {
   border: 5px solid transparent;
-  background: linear-gradient(#000, #000) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(43, 223, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#ffffff, #ffffff) border-box;
+  background: linear-gradient(rgb(2, 19, 34), rgb(2, 19, 34)) padding-box, conic-gradient(from var(--angulo), transparent 75%, rgba(43, 223, 255, 0.9) 90%, transparent 100%) border-box, linear-gradient(#ffffff, #ffffff) border-box;
   animation-delay: -4s;
 }
 @media (max-width: 64em) {
@@ -872,6 +756,7 @@ img {
   }
 }
 .sobre__secao {
+  background-image: linear-gradient(180deg, black 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0.4) 70%, rgba(2, 19, 34, 0.7) 100%);
   font-size: calc(clamp(5.8rem, 1.37rem + 12.31vw, 25rem) / 1.2);
 }
 .sobre__img {
@@ -957,6 +842,152 @@ img {
 }
 .sobre__card-texto {
   text-wrap: balance;
+}
+
+.contato {
+  padding-bottom: clamp(7.63rem, -0.487rem + 9.02vw, 12.5rem);
+}
+.contato__container {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: start;
+  gap: 0;
+}
+.contato__bloco {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: start;
+  gap: 2.5rem;
+}
+@media (max-width: 64em) {
+  .contato__bloco {
+    flex-direction: column;
+  }
+}
+.contato__secao {
+  position: relative;
+  top: 2.5rem;
+}
+@media (max-width: 64em) {
+  .contato__secao {
+    text-align: center;
+  }
+}
+.contato__imagem {
+  flex: 1;
+}
+.contato__img {
+  max-height: 60rem;
+  min-width: 25rem;
+}
+@media (max-width: 64em) {
+  .contato__img {
+    max-width: 50rem;
+  }
+}
+.contato__bloco-texto {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: start;
+  gap: 2.5rem;
+  max-width: 75rem;
+  flex: 1.5;
+}
+@media (max-width: 64em) {
+  .contato__bloco-texto {
+    width: 100%;
+  }
+}
+.contato__texto {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: start;
+  gap: 1.6rem;
+  max-width: 70rem;
+}
+@media (max-width: 64em) {
+  .contato__texto {
+    text-align: center;
+  }
+}
+.contato__destaque {
+  color: #f97998;
+}
+.contato__subtitulo {
+  color: #a9afba;
+  text-wrap: wrap;
+}
+.contato__realce {
+  color: #fff;
+  display: block;
+}
+.contato__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  list-style: none;
+  padding: 0;
+}
+.contato__cards > :last-child {
+  grid-column: 1/-1;
+}
+@media (max-width: 93.75em) {
+  .contato__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contato__cards > :last-child {
+    grid-column: auto;
+  }
+}
+.contato__botao {
+  width: 100%;
+}
+.contato__card {
+  font-size: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
+  padding: 2rem;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: start;
+  gap: 1.28rem;
+}
+.contato__curriculo {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.28rem;
+}
+@media (max-width: 93.75em) {
+  .contato__curriculo {
+    flex-direction: column;
+  }
+}
+.contato__card-titulo {
+  font-size: clamp(1.4rem, 0.55rem + 0.95vw, 2.4rem);
+  font-weight: 600;
+  text-shadow: 5px 5px 20px #000;
+  color: #2bdfff;
+  text-wrap: nowrap;
+}
+.contato__card-titulo--rosa {
+  color: #ff2b75;
+}
+.contato__card-titulo--verde {
+  color: #25d366;
+}
+.contato__card-titulo--branco {
+  color: #fff;
+}
+.contato__card-texto {
+  text-wrap: balance;
+}
+.contato__card-texto--cinza {
+  color: #a9afba;
 }
 
 /*# sourceMappingURL=style.css.map */

@@ -14,11 +14,12 @@
 // 4. Layout-related sections
 @use 'container';
 @use 'header';
+@use 'footer';
 
 // 5. Page-specific styles
 
-@use 'contato';
 @use 'hero';
 @use 'projetos';
 @use 'ferramentas';
 @use 'sobre';
+@use 'contato';
