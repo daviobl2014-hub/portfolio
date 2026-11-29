@@ -52,11 +52,6 @@
   box-shadow: inset 0 10px 10px rgba(0, 0, 0, 0.5);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
 * {
   margin: 0;
   padding: 0;
@@ -89,6 +84,11 @@ img {
   border-radius: 0.5rem;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 .botao {
   width: 20rem;
 }
@@ -401,8 +401,10 @@ img {
   width: 5rem;
   transition: transform 0.2s ease-in-out;
 }
-.rodape__img-seta:hover {
-  transform: translateY(-5px) scale(1.1);
+@media (hover: hover) {
+  .rodape__img-seta:hover {
+    transform: translateY(-0.5rem) scale(1.1);
+  }
 }
 
 .hero {
@@ -867,15 +869,16 @@ img {
   gap: 0;
 }
 .contato__bloco {
-  display: flex;
-  flex-flow: row nowrap;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  grid-template-areas: "imagem texto" "imagem cards";
   align-items: center;
-  justify-content: start;
-  gap: 2.5rem;
+  column-gap: 2.5rem;
+  row-gap: 1.28rem;
 }
-@media (max-width: 64em) {
+@media (max-width: 93.75em) {
   .contato__bloco {
-    flex-direction: column;
+    grid-template-areas: "texto texto " "imagem cards";
   }
 }
 .contato__secao {
@@ -888,38 +891,35 @@ img {
   }
 }
 .contato__imagem {
-  flex: 1;
+  grid-area: imagem;
 }
 .contato__img {
   max-height: 60rem;
   min-width: 25rem;
+}
+@media (max-width: 93.75em) {
+  .contato__img {
+    transform: translateY(-1.5rem);
+  }
 }
 @media (max-width: 64em) {
   .contato__img {
     max-width: 50rem;
   }
 }
-.contato__bloco-texto {
-  display: flex;
-  flex-flow: column nowrap;
-  align-items: stretch;
-  justify-content: start;
-  gap: 2.5rem;
-  max-width: 75rem;
-  flex: 1.5;
-}
-@media (max-width: 64em) {
-  .contato__bloco-texto {
-    width: 100%;
-  }
-}
 .contato__texto {
+  grid-area: texto;
   display: flex;
   flex-flow: column nowrap;
   align-items: stretch;
   justify-content: start;
   gap: 1.6rem;
   max-width: 70rem;
+}
+@media (max-width: 93.75em) {
+  .contato__texto {
+    max-width: 100%;
+  }
 }
 @media (max-width: 64em) {
   .contato__texto {
@@ -937,7 +937,13 @@ img {
   color: #fff;
   display: block;
 }
+@media (max-width: 93.75em) {
+  .contato__realce {
+    display: inline;
+  }
+}
 .contato__cards {
+  grid-area: cards;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.6rem;
