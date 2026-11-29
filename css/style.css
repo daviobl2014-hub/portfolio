@@ -52,6 +52,11 @@
   box-shadow: inset 0 10px 10px rgba(0, 0, 0, 0.5);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 * {
   margin: 0;
   padding: 0;
@@ -391,6 +396,13 @@ img {
 .rodape__texto {
   font-size: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
   color: #a9afba;
+}
+.rodape__img-seta {
+  width: 5rem;
+  transition: transform 0.2s ease-in-out;
+}
+.rodape__img-seta:hover {
+  transform: translateY(-5px) scale(1.1);
 }
 
 .hero {

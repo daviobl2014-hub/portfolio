@@ -19,4 +19,12 @@
     font-size: $fonte-cabecalho;
     color: $cor-cinza;
   }
+
+  &__img-seta {
+    width: 5rem;
+    transition: transform 0.2s ease-in-out;
+    &:hover {
+      transform: translateY(-5px) scale(1.1);
+    }
+  }
 }
