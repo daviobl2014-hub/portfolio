@@ -1,6 +1,7 @@
 @use 'variaveis' as *;
 .cabecalho {
   padding: 5rem 0;
+  position: relative;
 
   &__hamburguer {
     display: none;
@@ -10,12 +11,43 @@
     }
   }
 
-  @include respond(mobile) {
-    & .nav {
+  &__menu {
+    display: contents;
+
+    @include respond(mobile) {
       display: none;
     }
-    & .social {
-      display: none;
+  }
+
+  @include respond(mobile) {
+    &__menu--aberto {
+      @include flex($direction: column, $align: center, $gap: 5rem);
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      height: calc(100vh - #{$altura-cabecalho});
+      z-index: 10;
+      padding: 3rem 0;
+      background-color: rgba($cor-preto-bg, 0.8);
+      backdrop-filter: blur(10px);
+
+      .nav__lista {
+        flex-direction: column;
+        align-items: center;
+        gap: 3.12rem;
+      }
+
+      .nav {
+        font-size: 1.6rem;
+      }
+
+      .social {
+        gap: 2.5rem;
+        &__icone {
+          width: 3rem;
+        }
+      }
     }
   }
 

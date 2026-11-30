@@ -71,6 +71,10 @@ body {
   background: linear-gradient(180deg, black 0%, #021322 50%, black 100%);
 }
 
+.sem-rolagem {
+  overflow: hidden;
+}
+
 img {
   width: 100%;
   max-width: 100%;
@@ -326,6 +330,7 @@ img {
 
 .cabecalho {
   padding: 5rem 0;
+  position: relative;
 }
 .cabecalho__hamburguer {
   display: none;
@@ -335,12 +340,44 @@ img {
     display: block;
   }
 }
+.cabecalho__menu {
+  display: contents;
+}
 @media (max-width: 50em) {
-  .cabecalho .nav {
+  .cabecalho__menu {
     display: none;
   }
-  .cabecalho .social {
-    display: none;
+}
+@media (max-width: 50em) {
+  .cabecalho__menu--aberto {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    justify-content: start;
+    gap: 5rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100vh - 13.5rem);
+    z-index: 10;
+    padding: 3rem 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+  }
+  .cabecalho__menu--aberto .nav__lista {
+    flex-direction: column;
+    align-items: center;
+    gap: 3.12rem;
+  }
+  .cabecalho__menu--aberto .nav {
+    font-size: 1.6rem;
+  }
+  .cabecalho__menu--aberto .social {
+    gap: 2.5rem;
+  }
+  .cabecalho__menu--aberto .social__icone {
+    width: 3rem;
   }
 }
 .cabecalho__container {
