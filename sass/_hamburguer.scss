@@ -1,0 +1,36 @@
+@use 'variaveis' as *;
+
+.hamburguer {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: $cor-branco;
+
+  &__icone {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  &__linha {
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  &[aria-expanded='true'] &__linha--1 {
+    transform: translateY(6px) rotate(45deg);
+  }
+  &[aria-expanded='true'] &__linha--2 {
+    opacity: 0;
+  }
+  &[aria-expanded='true'] &__linha--3 {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}

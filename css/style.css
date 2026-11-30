@@ -277,6 +277,36 @@ img {
   }
 }
 
+.hamburguer {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: #fff;
+}
+.hamburguer__icone {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+}
+.hamburguer__linha {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.hamburguer[aria-expanded=true] .hamburguer__linha--1 {
+  transform: translateY(6px) rotate(45deg);
+}
+.hamburguer[aria-expanded=true] .hamburguer__linha--2 {
+  opacity: 0;
+}
+.hamburguer[aria-expanded=true] .hamburguer__linha--3 {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
 .container {
   width: 100%;
   max-width: 160rem;
@@ -288,9 +318,30 @@ img {
     padding-inline: 4rem;
   }
 }
+@media (max-width: 30em) {
+  .container {
+    padding-inline: 1rem;
+  }
+}
 
 .cabecalho {
   padding: 5rem 0;
+}
+.cabecalho__hamburguer {
+  display: none;
+}
+@media (max-width: 50em) {
+  .cabecalho__hamburguer {
+    display: block;
+  }
+}
+@media (max-width: 50em) {
+  .cabecalho .nav {
+    display: none;
+  }
+  .cabecalho .social {
+    display: none;
+  }
 }
 .cabecalho__container {
   display: flex;
@@ -304,6 +355,11 @@ img {
   font-weight: 600;
   letter-spacing: 0.25em;
   font-size: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
+}
+@media (max-width: 50em) {
+  .cabecalho__logo {
+    font-size: 1.6rem;
+  }
 }
 
 .nav {
@@ -430,6 +486,11 @@ img {
 .hero__img {
   min-width: 35rem;
 }
+@media (max-width: 30em) {
+  .hero__img {
+    min-width: 0;
+  }
+}
 .hero__funcao {
   font-weight: 700;
   font-size: 2.3rem;
@@ -493,6 +554,12 @@ img {
   letter-spacing: 0.055em;
   color: #2bdfff;
 }
+@media (max-width: 50em) {
+  .hero__descricao {
+    font-size: 1.6rem;
+    text-wrap: balance;
+  }
+}
 .hero__titulo {
   min-width: 51rem;
   font-size: clamp(2.4rem, 1.4rem + 2vw, 4.78rem);
@@ -500,6 +567,12 @@ img {
   font-weight: 700;
   letter-spacing: 0.055em;
   color: #fff;
+}
+@media (max-width: 30em) {
+  .hero__titulo {
+    min-width: 0;
+    text-wrap: balance;
+  }
 }
 .hero__destaque {
   color: #ff2b75;
@@ -510,6 +583,13 @@ img {
   max-width: 75rem;
   min-width: 45rem;
 }
+@media (max-width: 50em) {
+  .hero__subtitulo {
+    font-size: 1.6rem;
+    min-width: 80%;
+    width: 100%;
+  }
+}
 .hero__realce {
   color: #fff;
 }
@@ -519,6 +599,11 @@ img {
   align-items: stretch;
   justify-content: start;
   gap: 1.6rem;
+}
+@media (max-width: 30em) {
+  .hero__botoes {
+    flex-direction: column;
+  }
 }
 .hero__setas {
   position: absolute;

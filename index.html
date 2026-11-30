@@ -13,12 +13,13 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
   </head>
   <body>
     <header class="cabecalho">
       <div class="container cabecalho__container">
         <p class="cabecalho__logo">Portfólio</p>
-        <nav class="nav">
+        <nav id="menu" class="nav">
           <ul class="nav__lista">
             <li class="nav__item">
               <a class="nav__link nav__link--ativo" href="#inicio">Início</a>
@@ -72,6 +73,29 @@
               alt="Meu perfil no Instagram"
           /></a>
         </div>
+
+        <button
+          class="cabecalho__hamburguer hamburguer"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <svg class="hamburguer__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="hamburguer__linha hamburguer__linha--1"
+              d="M3 6h18"
+            ></path>
+            <path
+              class="hamburguer__linha hamburguer__linha--2"
+              d="M3 12h18"
+            ></path>
+            <path
+              class="hamburguer__linha hamburguer__linha--3"
+              d="M3 18h18"
+            ></path>
+          </svg>
+        </button>
       </div>
     </header>
 

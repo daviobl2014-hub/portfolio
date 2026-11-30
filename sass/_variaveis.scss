@@ -22,8 +22,11 @@ $fonte-titulo-secao: clamp(2rem, -0.25rem + 2.88vw, 3.9rem);
 $fonte-subtitulo: clamp(1.28rem, 0.64rem + 0.89vw, 2.35rem);
 $fonte-cabecalho: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
 $secao-espaco: clamp(7.63rem, -0.487rem + 9.02vw, 12.5rem);
-$bp-tablet: 64em; //1024
 $bp-notebook: 93.75em; //1500
+$bp-tablet: 64em; //1024
+$bp-tablet: 64em; //1024
+$bp-mobile: 50em; //800
+$bp-small-mobile: 30em; //800
 
 $gradientes-ferramentas: (
   html: conic-gradient(#ff3a00 0%, #f38b65 50%, #ff3a00 100%),
@@ -88,11 +91,11 @@ $gradientes-ferramentas: (
       @content;
     }
   } @else if $tamanho == mobile {
-    @media (max-width: 48.125em) {
+    @media (max-width: $bp-mobile) {
       @content;
     }
   } @else if $tamanho == small-mobile {
-    @media (max-width: 30em) {
+    @media (max-width: $bp-small-mobile) {
       @content;
     }
   } @else {

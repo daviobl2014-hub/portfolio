@@ -2,6 +2,23 @@
 .cabecalho {
   padding: 5rem 0;
 
+  &__hamburguer {
+    display: none;
+
+    @include respond(mobile) {
+      display: block;
+    }
+  }
+
+  @include respond(mobile) {
+    & .nav {
+      display: none;
+    }
+    & .social {
+      display: none;
+    }
+  }
+
   &__container {
     @include flex($gap: 2rem, $justify: space-between, $align: center);
   }
@@ -10,6 +27,10 @@
     font-weight: 600;
     letter-spacing: 0.25em;
     font-size: $fonte-cabecalho;
+
+    @include respond(mobile) {
+      font-size: 1.6rem;
+    }
   }
 }
 
