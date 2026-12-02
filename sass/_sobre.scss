@@ -21,9 +21,20 @@
       $cor-bg-azul 100%
     );
     font-size: calc($texto-secao / 1.2);
+
+    @include respond(mobile) {
+      font-size: 15vw;
+    }
+  }
+
+  &__imagem {
+    @include respond(mobile) {
+      width: 85%;
+    }
   }
 
   &__img {
+    margin: auto;
     max-height: 55rem;
     min-width: 25rem;
     @include respond(tablet) {
@@ -65,6 +76,9 @@
   &__subtitulo {
     @extend %paragrafo-secao;
     color: $cor-cinza;
+    @include respond(mobile) {
+      font-size: 1.6rem;
+    }
   }
 
   &__cards {
@@ -75,6 +89,11 @@
 
     @include respond(tablet) {
       text-align: start;
+    }
+
+    @include respond(mobile) {
+      flex-direction: column;
+      width: 85%;
     }
   }
 
@@ -91,6 +110,9 @@
     text-shadow: $sombra-texto;
     color: $cor-azul;
     text-wrap: nowrap;
+    @include respond(mobile) {
+      font-size: 1.92rem;
+    }
   }
   &__card-texto {
     text-wrap: balance;

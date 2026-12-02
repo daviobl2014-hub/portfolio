@@ -1,7 +1,68 @@
 @use 'variaveis' as *;
 .cabecalho {
   padding: 5rem 0;
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: padding 0.3s ease;
+
+  @include respond(mobile) {
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0; // cobre o cabeçalho todo
+      z-index: -1; // fica atrás do logo e do ☰
+      backdrop-filter: blur(10px);
+    }
+  }
+
+  &--compacto {
+    padding: 1.5rem 0;
+    pointer-events: none;
+
+    @include respond(mobile) {
+      background-color: rgba($cor-preto-bg, 0.8);
+    }
+    .cabecalho__container > * {
+      pointer-events: auto;
+    }
+
+    .cabecalho__logo,
+    .social {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .nav {
+      padding: 1.2rem 3rem;
+      border-color: rgba($cor-branco, 0.15);
+      border-radius: 999px;
+      background-color: rgba($cor-preto-bg, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    @include respond(mobile) {
+      .cabecalho__logo,
+      .social {
+        opacity: 1;
+        visibility: visible;
+      }
+      .nav {
+        padding: 0;
+        border-color: transparent;
+        background-color: transparent;
+        backdrop-filter: none;
+      }
+
+      .hamburguer {
+        border-radius: 50%;
+        background-color: rgba($cor-preto-bg, 0.6);
+        backdrop-filter: blur(10px);
+      }
+    }
+  }
 
   &__hamburguer {
     display: none;
@@ -15,31 +76,32 @@
     display: contents;
 
     @include respond(mobile) {
-      display: none;
-    }
-  }
-
-  @include respond(mobile) {
-    &__menu--aberto {
       @include flex($direction: column, $align: center, $gap: 5rem);
       position: absolute;
-      top: 100%;
+      top: 0;
       left: 0;
       right: 0;
-      height: calc(100vh - #{$altura-cabecalho});
-      z-index: 10;
-      padding: 3rem 0;
+      height: 100dvh;
+      z-index: -1;
+      padding: calc(#{$altura-cabecalho} + 3rem) 0 3rem;
       background-color: rgba($cor-preto-bg, 0.8);
       backdrop-filter: blur(10px);
+
+      //Fechado: fora da tela, á esquerda
+      transform: translateX(100%);
+      visibility: hidden;
+      transition:
+        transform 0.3s ease-in-out,
+        visibility 0.3s;
+
+      .nav {
+        font-size: 1.6rem;
+      }
 
       .nav__lista {
         flex-direction: column;
         align-items: center;
         gap: 3.12rem;
-      }
-
-      .nav {
-        font-size: 1.6rem;
       }
 
       .social {
@@ -48,17 +110,33 @@
           width: 3rem;
         }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
+  &__menu--aberto {
+    @include respond(mobile) {
+      //aberto
+      transform: translateX(0);
+      visibility: visible;
     }
   }
 
   &__container {
     @include flex($gap: 2rem, $justify: space-between, $align: center);
   }
+
   &__logo {
     color: $cor-azul;
     font-weight: 600;
     letter-spacing: 0.25em;
     font-size: $fonte-cabecalho;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s;
 
     @include respond(mobile) {
       font-size: 1.6rem;
@@ -71,6 +149,12 @@
   color: $cor-branco;
   font-weight: 600;
   text-transform: uppercase;
+
+  border: 1px solid transparent;
+  transition:
+    padding 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
 
   &__lista {
     @include flex($gap: 2rem);
@@ -112,6 +196,10 @@
 
 .social {
   @include flex($gap: 2.5rem, $align: center, $justify: end);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
+
   @include respond(tablet) {
     gap: 1.28rem;
   }

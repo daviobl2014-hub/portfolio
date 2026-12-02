@@ -7,6 +7,10 @@
     @include respond(tablet) {
       gap: 2rem;
     }
+
+    @include respond(mobile) {
+      gap: 4.2rem;
+    }
   }
 
   &__texto {
@@ -29,6 +33,7 @@
     bottom: 0;
     @extend %chamada-secao;
   }
+
   &__destaque {
     color: $cor-rosa;
   }
@@ -47,13 +52,26 @@
       gap: 2rem;
     }
 
+    @include respond(mobile) {
+      grid-template-columns: 1fr;
+      gap: 3.12rem;
+    }
+
     & > * {
       grid-row: span 2;
+
+      @include respond(mobile) {
+        grid-row: auto;
+      }
     }
 
     & > :nth-child(2) {
       grid-row: 2 / span 2;
       grid-column: 2;
+      @include respond(mobile) {
+        grid-row: auto;
+        grid-column: auto;
+      }
     }
   }
 }

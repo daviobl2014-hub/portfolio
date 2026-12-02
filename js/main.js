@@ -8,7 +8,7 @@ function alternarMenu(abrir) {
   botao.setAttribute('aria-expanded', abrir);
   botao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
   menu.classList.toggle('cabecalho__menu--aberto', abrir);
-  document.body.classList.toggle('sem-rolagem', abrir);
+  document.documentElement.classList.toggle('sem-rolagem', abrir);
 }
 
 // 3. Clique no botão ☰ / ✕: inverte o estado atual
@@ -30,3 +30,36 @@ document.addEventListener('keydown', (evento) => {
     alternarMenu(false);
   }
 });
+
+//6. Cabeçalho compacto ao rolar
+const cabecalho = document.querySelector('.cabecalho');
+function atualizarCabecalho() {
+  cabecalho.classList.toggle('cabecalho--compacto', window.scrollY > 50);
+}
+
+window.addEventListener('scroll', atualizarCabecalho);
+atualizarCabecalho();
+
+// Link ativo conforme a seção na tela
+const secoes = document.querySelectorAll('main section[id]');
+
+const observador = new IntersectionObserver(
+  (entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        const id = entrada.target.id;
+
+        links.forEach((link) => {
+          const ativo = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('nav__link--ativo', ativo);
+          ativo
+            ? link.setAttribute('aria-current', 'true')
+            : link.removeAttribute('aria-current');
+        });
+      }
+    });
+  },
+  { rootMargin: '-50% 0px -50% 0px' },
+);
+
+secoes.forEach((secao) => observador.observe(secao));

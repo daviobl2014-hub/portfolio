@@ -9,10 +9,7 @@
 html {
   font-size: 62.5%;
   scroll-behavior: smooth;
-
-  // @include respond(big) {
-  //   font-size: 56.75%;
-  // }
+  scroll-padding-top: 7rem;
 }
 
 body {
@@ -26,6 +23,7 @@ body {
     rgba($cor-bg-azul, 1) 50%,
     rgba($cor-preto-bg, 1) 100%
   );
+  padding-top: $altura-cabecalho;
 }
 
 .sem-rolagem {

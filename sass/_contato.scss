@@ -17,6 +17,12 @@
     @include respond(notebook) {
       grid-template-areas: 'texto texto ' 'imagem cards';
     }
+
+    @include respond(mobile) {
+      grid-template-areas: 'texto' 'imagem' 'cards';
+      grid-template-columns: auto;
+      justify-content: center;
+    }
   }
 
   &__secao {
@@ -57,6 +63,7 @@
 
   &__titulo {
     @extend %chamada-secao;
+    z-index: 1;
   }
   &__destaque {
     color: $cor-rosa;
@@ -66,6 +73,10 @@
     @extend %paragrafo-secao;
     color: $cor-cinza;
     text-wrap: wrap;
+
+    @include respond(mobile) {
+      font-size: 1.6rem;
+    }
   }
 
   &__realce {
@@ -73,6 +84,9 @@
     display: block;
     @include respond(notebook) {
       display: inline;
+    }
+    @include respond(mobile) {
+      display: block;
     }
   }
 

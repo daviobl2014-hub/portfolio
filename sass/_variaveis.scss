@@ -24,9 +24,8 @@ $fonte-cabecalho: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
 $secao-espaco: clamp(7.63rem, -0.487rem + 9.02vw, 12.5rem);
 $bp-notebook: 93.75em; //1500
 $bp-tablet: 64em; //1024
-$bp-tablet: 64em; //1024
 $bp-mobile: 50em; //800
-$bp-small-mobile: 30em; //800
+$bp-small-mobile: 32em; //512
 
 $gradientes-ferramentas: (
   html: conic-gradient(#ff3a00 0%, #f38b65 50%, #ff3a00 100%),

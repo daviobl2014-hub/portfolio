@@ -36,17 +36,25 @@
     );
     text-align: center;
     font-size: calc($texto-secao / 1.2);
+
+    @include respond(mobile) {
+      font-size: 12vw;
+    }
   }
 
   &__imagem {
     max-width: 100rem;
   }
+
   &__img {
     max-width: 90rem;
     min-width: 35rem;
 
     @include respond(tablet) {
       max-width: 50rem;
+    }
+    @include respond(mobile) {
+      min-width: 0;
     }
   }
 
@@ -69,7 +77,11 @@
 
   &__titulo {
     @extend %chamada-secao;
+    @include respond(small-mobile) {
+      letter-spacing: 0;
+    }
   }
+
   &__destaque {
     color: $cor-rosa;
   }
@@ -78,6 +90,11 @@
     @extend %paragrafo-secao;
     text-wrap: wrap;
     color: $cor-branco;
+
+    @include respond(mobile) {
+      text-wrap: pretty;
+      font-size: 1.6rem;
+    }
   }
   &__realce {
     color: $cor-azul;
@@ -109,6 +126,10 @@
     text-align: center;
     animation: girar-brilho 4s linear infinite;
     $i: 0;
+
+    @include respond(mobile) {
+      font-size: 1.33rem;
+    }
 
     @each $nome, $cor-gradiente in $gradientes-ferramentas {
       &--#{$nome} {

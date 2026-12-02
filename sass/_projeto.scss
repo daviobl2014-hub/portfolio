@@ -41,18 +41,32 @@
     font-size: clamp(1.6rem, 0.57rem + 0.95vw, 2.4rem);
     font-weight: 600;
     text-shadow: $sombra-texto;
+
+    @include respond(mobile) {
+      font-size: 1.92rem;
+    }
   }
 
   &__descricao {
     color: $cor-cinza;
+
+    @include respond(mobile) {
+      font-size: 1.6rem;
+    }
   }
 
   &__tecnologias {
     color: $cor-azul;
+    @include respond(mobile) {
+      font-size: 1.6rem;
+    }
   }
 
   &__links {
     @include flex($gap: 2rem);
+    @include respond(mobile) {
+      font-size: 1.6rem;
+    }
   }
   &__link {
     position: relative;
