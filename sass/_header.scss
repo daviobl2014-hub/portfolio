@@ -213,6 +213,11 @@
     @include respond(tablet) {
       width: 1.1em;
     }
+
+    @include respond(mobile) {
+      width: 1.5em;
+      min-width: 2rem;
+    }
   }
 
   &__item {

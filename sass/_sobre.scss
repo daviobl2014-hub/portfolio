@@ -54,6 +54,10 @@
   &__texto {
     @include flex($direction: column, $gap: 1.6rem);
     max-width: 70rem;
+
+    @include respond(mobile) {
+      gap: 3rem;
+    }
   }
 
   &__infos {
@@ -67,6 +71,11 @@
     width: 100%;
     @include respond(tablet) {
       text-align: center;
+    }
+
+    @include respond(mobile) {
+      letter-spacing: 0;
+      bottom: -15px;
     }
   }
   &__destaque {

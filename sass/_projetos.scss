@@ -32,6 +32,11 @@
     position: absolute;
     bottom: 0;
     @extend %chamada-secao;
+
+    @include respond(mobile) {
+      letter-spacing: 0;
+      bottom: -10px;
+    }
   }
 
   &__destaque {

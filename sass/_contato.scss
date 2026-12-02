@@ -32,6 +32,9 @@
     @include respond(tablet) {
       text-align: center;
     }
+    @include respond(mobile) {
+      top: 1rem;
+    }
   }
 
   &__imagem {
@@ -46,6 +49,7 @@
     }
     @include respond(tablet) {
       max-width: 50rem;
+      transform: translateY(0);
     }
   }
 
@@ -109,6 +113,10 @@
         grid-column: auto;
       }
     }
+
+    @include respond(small-mobile) {
+      grid-template-columns: auto;
+    }
   }
   &__botao {
     width: 100%;
@@ -119,6 +127,10 @@
     font-size: $fonte-cabecalho;
     padding: 2rem;
     @include flex($direction: column, $gap: 1.28rem);
+
+    @include respond(mobile) {
+      font-size: 1.6rem;
+    }
   }
 
   &__curriculo {
@@ -134,6 +146,11 @@
     text-shadow: $sombra-texto;
     color: $cor-azul;
     text-wrap: nowrap;
+
+    @include respond(mobile) {
+      font-size: 1.92rem;
+    }
+
     &--rosa {
       color: $cor-rosa-escuro;
     }

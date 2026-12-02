@@ -7,17 +7,37 @@
     rgba($cor-preto-bg, 1) 0%,
     rgba($cor-bg-azul, 1) 100%
   );
+
   &__container {
     @include flex($gap: 2rem, $justify: space-between, $align: end);
+
+    @include respond(tablet) {
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    @include respond(small-mobile) {
+      flex-direction: column;
+    }
   }
 
   &__seta {
     width: 5.5rem;
+
+    @include respond(small-mobile) {
+      display: none;
+    }
   }
 
   &__texto {
     font-size: $fonte-cabecalho;
     color: $cor-cinza;
+
+    @include respond(mobile) {
+      font-size: 1.6rem;
+      text-align: center;
+      text-wrap: balance;
+    }
   }
 
   &__img-seta {
