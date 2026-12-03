@@ -1,7 +1,6 @@
 @use 'variaveis' as *;
 .cabecalho {
   padding: 5rem 0;
-  padding-top: calc(5rem + env(safe-area-inset-top));
   position: fixed;
   top: 0;
   left: 0;
@@ -21,7 +20,6 @@
 
   &--compacto {
     padding: 1.5rem 0;
-    padding-top: calc(1.5rem + env(safe-area-inset-top));
     pointer-events: none;
 
     @include respond(mobile) {
@@ -85,8 +83,7 @@
       right: 0;
       height: 100dvh;
       z-index: -1;
-      padding: calc(#{$altura-cabecalho} + 3rem + env(safe-area-inset-top)) 0
-        3rem;
+      padding: calc(#{$altura-cabecalho} + 3rem) 0 3rem;
       background-color: rgba($cor-preto-bg, 0.8);
       backdrop-filter: blur(10px);
 
