@@ -2,6 +2,7 @@
 
 .rodape {
   padding-block: 2rem;
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom));
   background: linear-gradient(
     180deg,
     rgba($cor-preto-bg, 1) 0%,

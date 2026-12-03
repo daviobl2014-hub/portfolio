@@ -24,7 +24,7 @@ body {
     rgba($cor-bg-azul, 1) 50%,
     rgba($cor-preto-bg, 1) 100%
   );
-  padding-top: $altura-cabecalho;
+  padding-top: calc(#{$altura-cabecalho} + env(safe-area-inset-top));
 }
 
 .sem-rolagem {
