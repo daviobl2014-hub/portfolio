@@ -11,8 +11,9 @@
     "build:css": "npm-run-all compile:sass prefix:css compress:css"
   },
   "browserslist": [
-    "last 5 versions",
-    "not dead"
+    "defaults",
+    "iOS >= 15",
+    "Safari >= 15"
   ],
   "author": "",
   "license": "ISC",

@@ -25,7 +25,8 @@ $secao-espaco: clamp(7.63rem, -0.487rem + 9.02vw, 12.5rem);
 $bp-notebook: 93.75em; //1500
 $bp-tablet: 64em; //1024
 $bp-mobile: 50em; //800
-$bp-small-mobile: 37.5em; //512
+$bp-small-mobile: 37.5em; //600
+$bp-mini-mobile: 22.5em; //360
 
 $gradientes-ferramentas: (
   html: conic-gradient(#ff3a00 0%, #f38b65 50%, #ff3a00 100%),
@@ -95,6 +96,10 @@ $gradientes-ferramentas: (
     }
   } @else if $tamanho == small-mobile {
     @media (max-width: $bp-small-mobile) {
+      @content;
+    }
+  } @else if $tamanho == mini-mobile {
+    @media (max-width: $bp-mini-mobile) {
       @content;
     }
   } @else {

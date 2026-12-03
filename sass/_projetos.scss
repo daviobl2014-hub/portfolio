@@ -22,6 +22,12 @@
       $gap: 1.6rem
     );
     padding: 0 2rem;
+
+    @include respond(mini-mobile) {
+      padding: 0;
+      text-align: center;
+      text-wrap: balance;
+    }
   }
 
   &__secao {
@@ -36,6 +42,10 @@
     @include respond(mobile) {
       letter-spacing: 0;
       bottom: -10px;
+    }
+
+    @include respond(mini-mobile) {
+      bottom: -2.5rem;
     }
   }
 
