@@ -279,6 +279,7 @@ img {
   padding: 2.5rem;
   background-color: rgba(11, 18, 22, 0.75);
   border-radius: 100%;
+  display: none;
 }
 @media (max-width: 64em) {
   .player {
@@ -865,6 +866,11 @@ img {
     --angulo: 360deg;
   }
 }
+@keyframes carrossel {
+  to {
+    transform: translateX(calc(-50% - 0.8rem));
+  }
+}
 .ferramentas {
   padding-bottom: clamp(7.63rem, -0.487rem + 9.02vw, 12.5rem);
   display: flex;
@@ -926,6 +932,11 @@ img {
     gap: 2rem;
   }
 }
+@media (max-width: 50em) {
+  .ferramentas__texto {
+    width: 100%;
+  }
+}
 .ferramentas__infos {
   display: flex;
   flex-flow: column nowrap;
@@ -966,6 +977,18 @@ img {
     display: block;
   }
 }
+@media (max-width: 50em) {
+  .ferramentas__carrossel {
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ferramentas__carrossel {
+    mask-image: none;
+  }
+}
 .ferramentas__cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -981,6 +1004,26 @@ img {
     max-width: 50rem;
   }
 }
+@media (max-width: 50em) {
+  .ferramentas__cards {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: max-content;
+    max-width: none;
+    animation: carrossel 20s linear infinite;
+  }
+  .ferramentas__cards:hover {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ferramentas__cards {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+}
 .ferramentas__card {
   font-size: clamp(1.1rem, 0.51rem + 0.76vw, 1.6rem);
   padding: 0.75em 1.5em;
@@ -988,6 +1031,19 @@ img {
   border-radius: 2rem;
   text-align: center;
   animation: girar-brilho 4s linear infinite;
+}
+.ferramentas__card--copia {
+  display: none;
+}
+@media (max-width: 50em) {
+  .ferramentas__card--copia {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ferramentas__card--copia {
+    display: none;
+  }
 }
 @media (max-width: 50em) {
   .ferramentas__card {
@@ -1069,9 +1125,14 @@ img {
   background-image: linear-gradient(180deg, black 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0.4) 70%, rgba(2, 19, 34, 0.7) 100%);
   font-size: calc(clamp(5.8rem, 1.37rem + 12.31vw, 25rem) / 1.2);
 }
-@media (max-width: 50em) {
+@media (max-width: 64em) {
   .sobre__secao {
-    font-size: 15vw;
+    font-size: clamp(5.8rem, 1.37rem + 15.31vw, 25rem);
+  }
+}
+@media (max-width: 37.5em) {
+  .sobre__secao {
+    font-size: 20vw;
   }
 }
 @media (max-width: 50em) {

@@ -22,8 +22,12 @@
     );
     font-size: calc($texto-secao / 1.2);
 
-    @include respond(mobile) {
-      font-size: 15vw;
+    @include respond(tablet) {
+      font-size: clamp(5.8rem, 1.37rem + 15.31vw, 25rem);
+    }
+
+    @include respond(small-mobile) {
+      font-size: 20vw;
     }
   }
 

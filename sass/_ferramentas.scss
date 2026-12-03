@@ -12,6 +12,12 @@
   }
 }
 
+@keyframes carrossel {
+  to {
+    transform: translateX(calc(-50% - 0.8rem));
+  }
+}
+
 .ferramentas {
   padding-bottom: $secao-espaco;
   @include flex($direction: column, $gap: 1.28rem);
@@ -64,6 +70,10 @@
       align-items: center;
       gap: 2rem;
     }
+
+    @include respond(mobile) {
+      width: 100%;
+    }
   }
 
   &__infos {
@@ -103,6 +113,24 @@
     }
   }
 
+  &__carrossel {
+    @include respond(mobile) {
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        $cor-preto-bg 15%,
+        $cor-preto-bg 85%,
+        transparent
+      );
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      mask-image: none;
+    }
+  }
+
   &__cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -116,6 +144,25 @@
       flex-wrap: wrap;
       max-width: 50rem;
     }
+
+    @include respond(mobile) {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      width: max-content;
+      max-width: none;
+      animation: carrossel 20s linear infinite;
+
+      &:hover {
+        animation-play-state: paused;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: auto;
+    }
   }
 
   &__card {
@@ -126,6 +173,18 @@
     text-align: center;
     animation: girar-brilho 4s linear infinite;
     $i: 0;
+
+    &--copia {
+      display: none;
+
+      @include respond(mobile) {
+        display: block;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        display: none;
+      }
+    }
 
     @include respond(mobile) {
       font-size: 1.33rem;

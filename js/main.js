@@ -40,7 +40,7 @@ function atualizarCabecalho() {
 window.addEventListener('scroll', atualizarCabecalho);
 atualizarCabecalho();
 
-// Link ativo conforme a seção na tela
+//7. Link ativo conforme a seção na tela
 const secoes = document.querySelectorAll('main section[id]');
 
 const observador = new IntersectionObserver(
@@ -63,3 +63,14 @@ const observador = new IntersectionObserver(
 );
 
 secoes.forEach((secao) => observador.observe(secao));
+
+//8. Carrossel de ferramentas: duplica os cards
+
+const listaFerramentas = document.querySelector('.ferramentas__cards');
+
+[...listaFerramentas.children].forEach((card) => {
+  const copia = card.cloneNode(true);
+  copia.classList.add('ferramentas__card--copia');
+  copia.setAttribute('aria-hidden', 'true');
+  listaFerramentas.appendChild(copia);
+});

@@ -10,6 +10,7 @@
   padding: 2.5rem;
   background-color: $cor-transparente;
   border-radius: 100%;
+  display: none; // temporário: vídeo em produção
 
   @include respond(tablet) {
     width: 8rem;
