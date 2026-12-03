@@ -74,3 +74,22 @@ const listaFerramentas = document.querySelector('.ferramentas__cards');
   copia.setAttribute('aria-hidden', 'true');
   listaFerramentas.appendChild(copia);
 });
+
+//9. Copiar e-mail
+const botaoCopiar = document.querySelector('[data-copiar]');
+const textoOriginal = botaoCopiar.textContent;
+
+botaoCopiar.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(botaoCopiar.dataset.copiar);
+    botaoCopiar.textContent = 'E-mail copiado!';
+    botaoCopiar.classList.add('botao--copiado');
+  } catch {
+    botaoCopiar.textContent = 'Não foi possível copiar';
+  }
+
+  setTimeout(() => {
+    botaoCopiar.textContent = textoOriginal;
+    botaoCopiar.classList.remove('botao--copiado');
+  }, 2000);
+});

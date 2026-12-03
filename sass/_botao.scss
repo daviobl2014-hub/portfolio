@@ -50,4 +50,11 @@
       color: color.adjust($cor-cinza, $lightness: 20%);
     }
   }
+
+  &--copiado,
+  &--copiado:hover {
+    background-color: $cor-verde;
+    border-color: $cor-verde;
+    color: $cor-preto-bg;
+  }
 }
