@@ -133,6 +133,7 @@ $gradientes-ferramentas: (
 }
 
 %titulo-secao {
+  display: block;
   font-size: $texto-secao;
   font-weight: 900;
   text-transform: uppercase;

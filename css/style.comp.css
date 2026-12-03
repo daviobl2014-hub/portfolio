@@ -22,6 +22,7 @@
 }
 
 .contato__secao, .sobre__secao, .ferramentas__secao, .projetos__secao {
+  display: block;
   font-size: clamp(5.8rem, 1.37rem + 12.31vw, 25rem);
   font-weight: 900;
   text-transform: uppercase;
